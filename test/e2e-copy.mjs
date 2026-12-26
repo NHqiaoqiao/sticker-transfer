@@ -13,7 +13,7 @@ const pickPaths = fileNames.map((f) => path.join(fixtures, f));
 
 const env = { ...process.env };
 delete env.ELECTRON_RUN_AS_NODE;
-const packaged = process.env.TIETIE_TEST_EXE;
+const packaged = process.env.STICKER_TEST_EXE;
 const app = await electron.launch({
   ...(packaged ? { executablePath: packaged } : {}),
   args: [...(packaged ? [] : ['.']), '--no-sandbox', '--disable-gpu', '--in-process-gpu'],

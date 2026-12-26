@@ -10,7 +10,7 @@ const MAX_IMPORT_BYTES = 64 * 1024 * 1024;
 const MAX_CLIPBOARD_FILES = 40;
 const WEB_FETCH_TIMEOUT_MS = 20000;
 const WECHAT_HOST = /(^|\.)(qpic\.cn|weixin\.qq\.com|wechat\.com)$/i;
-const CLIP_TEMP_ROOT = path.join(os.tmpdir(), 'tietie-stickers');
+const CLIP_TEMP_ROOT = path.join(os.tmpdir(), 'sticker-transfer');
 const MAX_COPY_FILES = 100;
 
 app.disableHardwareAcceleration();
@@ -27,7 +27,7 @@ function createWindow() {
     minHeight: 640,
     show: false,
     backgroundColor: '#F2EEE3',
-    title: '贴贴表情工坊',
+    title: 'Sticker Transfer',
     icon: fs.existsSync(iconPath) ? iconPath : undefined,
     autoHideMenuBar: true,
     webPreferences: {
@@ -189,7 +189,7 @@ async function readClipboard() {
 
 function isBlockedHost(hostname) {
   const host = String(hostname || '').toLowerCase().replace(/^\[|\]$/g, '');
-  const allowLocal = process.env.TIETIE_ALLOW_LOCAL_URL === '1';
+  const allowLocal = process.env.STICKER_ALLOW_LOCAL_URL === '1';
   if (host === 'localhost' || host.endsWith('.localhost')) return !allowLocal;
   if (host === '::1' || host === '0.0.0.0') return !allowLocal;
   if (/^127\./.test(host)) return !allowLocal;
@@ -456,7 +456,7 @@ if (!gotLock) {
   });
 
   app.whenReady().then(() => {
-    app.setAppUserModelId('cn.tietie.stickerstudio');
+    app.setAppUserModelId('com.stickertransfer.desktop');
     registerIpc();
     createWindow();
     app.on('activate', () => {

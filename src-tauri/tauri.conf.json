@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "贴贴表情工坊",
+  "productName": "Sticker Transfer",
   "version": "1.0.5",
-  "identifier": "cn.tietie.stickerstudio",
+  "identifier": "com.stickertransfer.desktop",
   "build": {
     "frontendDist": "../dist",
     "beforeBuildCommand": "npm run build:renderer"
@@ -10,7 +10,7 @@
   "app": {
     "windows": [
       {
-        "title": "贴贴表情工坊",
+        "title": "Sticker Transfer",
         "width": 1080,
         "height": 700,
         "minWidth": 980,

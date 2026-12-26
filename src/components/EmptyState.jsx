@@ -8,8 +8,8 @@ export default function EmptyState({ onPick, onPaste, pasteBusy }) {
       <div className="empty-glow" />
       <EmptyIllustration />
       <div className="empty-copy">
-        <span className="empty-kicker">WECHAT STICKER STUDIO</span>
-        <h2>把表情拖进来，<br />剩下的交给贴贴。</h2>
+        <span className="empty-kicker">WECHAT STICKER MAKER</span>
+        <h2>把表情拖进来，<br />剩下的交给它。</h2>
         <p>
           拖入图片或动图，或按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 粘贴截图。
           自动裁成 240×240、压进 500 KB，点「复制到微信」就能在聊天框直接粘贴发送。

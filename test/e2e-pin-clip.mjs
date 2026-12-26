@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 
 const root = process.cwd();
-const packaged = process.env.TIETIE_TEST_EXE;
+const packaged = process.env.STICKER_TEST_EXE;
 const env = { ...process.env };
 delete env.ELECTRON_RUN_AS_NODE;
 const app = await electron.launch({

@@ -1,10 +1,10 @@
 {
-  "name": "tietie-sticker-studio",
-  "productName": "贴贴表情工坊",
+  "name": "sticker-transfer",
+  "productName": "Sticker Transfer",
   "version": "1.0.5",
   "private": true,
   "description": "把静态图片和动图做成可直接添加为微信表情的桌面工具",
-  "author": "TieTie Studio",
+  "author": "Sticker Transfer",
   "main": "electron/main.cjs",
   "scripts": {
     "dev:renderer": "vite",
@@ -40,9 +40,9 @@
     "vite-plugin-singlefile": "^2.3.4"
   },
   "build": {
-    "appId": "cn.tietie.stickerstudio",
-    "productName": "贴贴表情工坊",
-    "copyright": "Copyright © 2026 TieTie Studio",
+    "appId": "com.stickertransfer.desktop",
+    "productName": "Sticker Transfer",
+    "copyright": "Copyright © 2026 Sticker Transfer",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -63,10 +63,10 @@
           ]
         }
       ],
-      "artifactName": "贴贴表情工坊-${version}-便携版.${ext}"
+      "artifactName": "StickerTransfer-${version}-portable.${ext}"
     },
     "portable": {
-      "artifactName": "贴贴表情工坊-${version}-便携版.${ext}",
+      "artifactName": "StickerTransfer-${version}-portable.${ext}",
       "requestExecutionLevel": "user"
     }
   }

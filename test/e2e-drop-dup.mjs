@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const root = process.cwd();
 const png = fs.readFileSync(path.join(root, 'test', 'fixtures', 'cat_happy.png'));
-const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'tietie-ud-'));
+const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'sticker-ud-'));
 const server = http.createServer((req, res) => {
   if (req.url.startsWith('/403')) {
     res.writeHead(403, { 'Content-Type': 'text/html' }).end('<html>blocked</html>');
@@ -19,9 +19,9 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-const env = { ...process.env, TIETIE_ALLOW_LOCAL_URL: '1' };
+const env = { ...process.env, STICKER_ALLOW_LOCAL_URL: '1' };
 delete env.ELECTRON_RUN_AS_NODE;
-const packagedExe = process.env.TIETIE_TEST_EXE;
+const packagedExe = process.env.STICKER_TEST_EXE;
 const launchOptions = packagedExe
   ? { executablePath: packagedExe, args: [`--user-data-dir=${userData}`, '--no-sandbox', '--disable-gpu', '--in-process-gpu'], env }
   : { args: ['.', `--user-data-dir=${userData}`, '--no-sandbox', '--disable-gpu', '--in-process-gpu'], cwd: root, env };

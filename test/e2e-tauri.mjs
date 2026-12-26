@@ -8,7 +8,7 @@ const fixtures = path.join(root, 'test', 'fixtures');
 const shots = path.join(root, 'test', 'shots-tauri');
 fs.mkdirSync(shots, { recursive: true });
 
-const port = process.env.TIETIE_CDP_PORT || '9223';
+const port = process.env.STICKER_CDP_PORT || '9223';
 const browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`);
 const ctx = browser.contexts()[0];
 const page = ctx.pages()[0];

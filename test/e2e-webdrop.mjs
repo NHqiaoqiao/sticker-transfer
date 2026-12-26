@@ -36,9 +36,9 @@ const server = http.createServer((req, res) => {
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-const env = { ...process.env, TIETIE_ALLOW_LOCAL_URL: '1' };
+const env = { ...process.env, STICKER_ALLOW_LOCAL_URL: '1' };
 delete env.ELECTRON_RUN_AS_NODE;
-const packagedExe = process.env.TIETIE_TEST_EXE;
+const packagedExe = process.env.STICKER_TEST_EXE;
 const launchOptions = packagedExe
   ? { executablePath: packagedExe, args: ['--no-sandbox', '--disable-gpu', '--in-process-gpu'], env }
   : { args: ['.', '--no-sandbox', '--disable-gpu', '--in-process-gpu'], cwd: root, env };

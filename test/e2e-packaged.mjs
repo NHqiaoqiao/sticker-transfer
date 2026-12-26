@@ -21,7 +21,7 @@ const pickPaths = fileNames.map((f) => path.join(fixtures, f));
 const env = { ...process.env };
 delete env.ELECTRON_RUN_AS_NODE;
 
-const packagedExe = process.env.TIETIE_TEST_EXE || path.join(root, 'release', 'win-unpacked', '贴贴表情工坊.exe');
+const packagedExe = process.env.STICKER_TEST_EXE || path.join(root, 'release', 'win-unpacked', 'Sticker Transfer.exe');
 const app = await electron.launch({ executablePath: packagedExe, args: ['--no-sandbox', '--disable-gpu', '--in-process-gpu'], env });
 const page = await app.firstWindow();
 const pageErrors = [];

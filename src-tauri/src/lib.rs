@@ -183,7 +183,7 @@ fn temp_sticker_dir() -> PathBuf {
         .map(|d| d.as_millis().to_string())
         .unwrap_or_else(|_| "0".to_string());
     std::env::temp_dir()
-        .join("tietie-stickers")
+        .join("sticker-transfer")
         .join(format!("{}-{}", stamp, std::process::id()))
 }
 

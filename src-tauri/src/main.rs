@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-  tietie_sticker_lib::run();
+  sticker_transfer_lib::run();
 }

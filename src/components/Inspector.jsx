@@ -33,7 +33,7 @@ function SpecEmpty() {
         <div className="step"><span>03</span><div><b>发送</b><small>点「复制到微信」，在聊天框 Ctrl+V 直接发</small></div></div>
       </div>
       <div className="rule-card">
-        <div className="rule-title"><ShieldCheck size={15} /> 贴贴按这套稳妥规格生成</div>
+        <div className="rule-title"><ShieldCheck size={15} /> 已按这套稳妥规格生成</div>
         <div className="rule-grid">
           <span><b>240×240</b> 像素</span>
           <span><b>≤ 500 KB</b> 单张</span>

@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 const root = process.cwd();
 const fixtures = path.join(root, 'test', 'fixtures');
-const htmlPath = path.join(root, 'release', '贴贴表情工坊-离线网页版.html');
+const htmlPath = path.join(root, 'release', 'StickerTransfer-离线网页版.html');
 assert.ok(fs.existsSync(htmlPath), '缺少离线单文件，先运行 npm run build:offline');
 const srcText = fs.readFileSync(htmlPath, 'utf8');
 assert.ok(!/<script[^>]*\ssrc=/.test(srcText), '离线 HTML 不应引用外部 JS 文件');

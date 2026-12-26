@@ -769,8 +769,8 @@ export default function App() {
         <div className="brand">
           <BrandMark size={42} />
           <div className="brand-text">
-            <div className="brand-name">贴贴表情工坊</div>
-            <div className="brand-sub">WECHAT STICKER STUDIO</div>
+            <div className="brand-name">Sticker Transfer</div>
+            <div className="brand-sub">WECHAT STICKER MAKER</div>
           </div>
         </div>
 
