@@ -4,7 +4,7 @@
 
 ## 下载
 
-- **Windows 轻量版**：到 [Releases](https://github.com/NHqiaoqiao/sticker-transfer/releases/latest) 下载 `StickerTransfer-1.0.5-win-x64.exe`，双击使用，离线，约 12 MB。
+- **Windows版**：到 [Releases](https://github.com/NHqiaoqiao/sticker-transfer/releases/latest) 下载 `StickerTransfer-1.0.5-win-x64.exe`，双击使用，离线，约 12 MB。
 - **离线网页版**：`npm run build:offline` 生成 `release/StickerTransfer-离线网页版.html`，双击用 Chrome 或 Edge 打开，单文件，不需要网络。
 
 轻量版把首帧位图和 GIF 文件一起放进剪贴板，粘贴到微信发送后，右键或长按有「添加到表情」。浏览器只允许网页写 PNG 位图，不能写 GIF 或文件列表；离线网页版发到微信的是普通图片，没有「添加到表情」，动图也只保留首帧。
