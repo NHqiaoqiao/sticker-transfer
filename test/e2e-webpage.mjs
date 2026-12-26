@@ -68,22 +68,26 @@ assert.equal(await page.locator('.card[data-status="ready"]').count(), 2, '两�
 
 const clip = await page.evaluate(async () => {
   const items = await navigator.clipboard.read();
-  const out = { types: items.flatMap((i) => i.types), html: '', pngBytes: 0 };
-  for (const item of items) {
-    if (item.types.includes('text/html')) out.html = await (await item.getType('text/html')).text();
-    if (item.types.includes('image/png')) out.pngBytes = (await item.getType('image/png')).size;
+  const out = { types: items.flatMap((i) => i.types), pngSize: 0, width: 0, height: 0, sig: 0, tag: '' };
+  const pngItem = items.find((i) => i.types.includes('image/png'));
+  if (pngItem) {
+    const u8 = new Uint8Array(await (await pngItem.getType('image/png')).arrayBuffer());
+    const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    out.pngSize = u8.byteLength;
+    out.sig = u8[0];
+    out.tag = String.fromCharCode(u8[1], u8[2], u8[3]);
+    out.width = dv.getUint32(16);
+    out.height = dv.getUint32(20);
   }
   return out;
 });
-console.log('clipboard', JSON.stringify({ types: clip.types, pngBytes: clip.pngBytes, htmlHead: clip.html.slice(0, 48), htmlLen: clip.html.length }));
-assert.ok(clip.types.includes('text/html'), '剪贴板应含 text/html');
-assert.ok(clip.types.includes('image/png'), '剪贴板应含 image/png 位图');
-assert.ok(clip.html.includes('data:image/gif;base64,'), 'html 里应是 GIF data URL');
-const b64 = clip.html.match(/data:image\/gif;base64,([^"']+)/)[1];
-const gifBuf = Buffer.from(b64, 'base64');
-assert.equal(gifBuf.toString('ascii', 0, 6), 'GIF89a', '剪贴板 GIF 头应为 GIF89a');
-assert.equal(gifBuf.readUInt16LE(6), 240, '剪贴板 GIF 宽 240');
-assert.equal(gifBuf.readUInt16LE(8), 240, '剪贴板 GIF 高 240');
+console.log('clipboard', JSON.stringify(clip));
+assert.deepEqual(clip.types, ['image/png'], '剪贴板只应写入原生 image/png 位图，不能带 text/html 片段');
+assert.equal(clip.sig, 0x89, 'PNG 签名首字节');
+assert.equal(clip.tag, 'PNG', '剪贴板位图应为 PNG');
+assert.equal(clip.width, 240, '剪贴板 PNG 宽 240');
+assert.equal(clip.height, 240, '剪贴板 PNG 高 240');
+assert.ok(clip.pngSize > 0, '剪贴板 PNG 非空');
 
 const toastTexts = await page.locator('.toast').allInnerTexts();
 console.log('toasts', JSON.stringify(toastTexts));
@@ -106,11 +110,10 @@ assert.equal(await page.locator('.card').count(), before + 1, '浏览器内 Ctrl
 
 const pastedReady = await page.evaluate(async () => {
   const items = await navigator.clipboard.read();
-  let html = '';
-  for (const item of items) if (item.types.includes('text/html')) html = await (await item.getType('text/html')).text();
-  return html.includes('data:image/gif;base64,');
+  const types = items.flatMap((i) => i.types);
+  return types.length === 1 && types[0] === 'image/png';
 });
-assert.ok(pastedReady, '粘贴导入的图处理完也应自动写入剪贴板');
+assert.ok(pastedReady, '粘贴导入的图处理完也应自动写入原生 PNG 剪贴板');
 
 const fetchRes = await page.evaluate(async () => {
   const res = await window.stickerAPI.fetchImage('http://127.0.0.1:4188/cat_happy.png');

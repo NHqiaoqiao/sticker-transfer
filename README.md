@@ -1,83 +1,56 @@
 # 贴贴表情工坊
 
-把静态图片和动图做成可以直接在微信里用的表情包：统一裁成 **240×240**、静态输出 **PNG**、动图压成 **≤3 秒 / ≤24 帧 / ≤500 KB 的循环 GIF**，处理完成后自动写入剪贴板，切到微信 `Ctrl+V` 就能发送。
+把图片和动图做成 240×240 的微信表情。导入后自动处理并写进剪贴板，切到微信 Ctrl+V 发送。
 
-- 网页版：纯前端，图片全部在浏览器本地处理，不上传服务器，可直接部署到 GitHub Pages。
-- 桌面版：Electron 便携版 / Tauri 轻量版（Windows `.exe`）。
+在线版：https://nhqiaoqiao.github.io/tietie-sticker-studio/ （请用 Chrome 或 Edge）
 
-## 在线使用（网页版）
+## 处理规则
 
-部署后地址形如：`https://<你的 GitHub 用户名>.github.io/<仓库名>/`
+- 静态图输出 PNG，动图输出 GIF：≤3 秒、≤24 帧、≤500 KB、无限循环。
+- 支持导入 PNG、JPG、WebP、GIF、BMP、SVG、AVIF、APNG；拖入、粘贴、选文件都可以，也能直接拖网页上的图片。
+- 支持手动裁剪、单张/批量命名、多选删除和筛选。桌面版还能窗口置顶、一次复制多张。
+- 图片在本地处理，不上传服务器。
 
-推荐用 **Chrome / Edge** 打开（需要浏览器支持 `navigator.clipboard.write` 与 `ClipboardItem`）。
+## 两个版本
 
-## 功能
-
-- 拖入本地图片 / 从网页拖图片 / 粘贴截图 / 选择文件导入
-- 支持 PNG、JPG、WebP、GIF、BMP、SVG、AVIF、APNG
-- 自动裁剪缩放、透明区域保留、动图压帧压时长
-- 处理完成自动复制到剪贴板，无需手动点按钮
-- 手动裁剪、单张命名、批量命名、勾选批量复制 / 删除、筛选、置顶（桌面版）
-- 全程本地处理，无后端、无上报
-
-## 网页版与桌面版的区别
-
-| 能力 | 网页版 | 桌面版 |
+| | 网页版 | 桌面版 |
 |---|---|---|
-| 导入、裁剪、压缩、命名 | 支持 | 支持 |
-| 自动写入剪贴板 | 支持（Chrome / Edge） | 支持 |
-| 剪贴板内容 | `text/html`（GIF Data URL）+ `image/png` 首帧位图 | 首帧位图 + GIF 文件列表（`CF_HDROP`） |
-| 一次复制多张 | 只复制最后一张 | 多张文件列表 |
-| 从网页拖图 | 直连失败时走公共 CORS 代理（images.weserv.nl / corsproxy.io / allorigins） | 主进程直接抓取，可带 Referer |
-| 窗口置顶 | 无此按钮 | 支持 |
+| 剪贴板 | 一张 PNG 位图 | 位图 + GIF 文件列表 |
+| 多选复制 | 只复制最后一张 | 全部复制 |
+| 从网页拖图 | 直连失败时走公共 CORS 代理 | 本机直接抓取 |
+| 窗口置顶 | 无 | 有 |
+| 一次性写入多张 | 不支持 | 支持 |
 
-浏览器剪贴板无法写入真正的 GIF 图片格式，网页版用 `text/html` 里的 `<img src="data:image/gif;base64,...">` 弥补；不同版本的微信客户端对 HTML 粘贴的处理不一样，如果粘贴后不是动图，请使用桌面版或微信表情面板手动添加。
+网页版剪贴板只写 PNG 位图，是为了让微信把它当原生图片消息接收；Chrome 不支持网页往系统剪贴板写 GIF，所以动图粘到微信后只有第一帧，要发会动的表情请用桌面版，或者直接拖 GIF 文件到微信。
 
-## 本地开发
+桌面版有 Electron 便携版和 Tauri 轻量版两个 exe，源码分别在 `electron/` 和 `src-tauri/`。
+
+## 本地运行
 
 ```bash
 npm install
-npm run dev:renderer        # 本地开发 http://localhost:5173
+npm run dev:renderer        # 开发模式，http://localhost:5173
 npm run build:renderer      # 构建静态网页到 dist/
 npm run test:e2e:webpage    # 用本机 Chrome/Edge 跑网页版端到端测试
 ```
 
-桌面版构建（Windows）：
+构建桌面版（Windows）：
 
 ```bash
-npm run tauri:build         # Tauri 轻量版，产物在 src-tauri/target/release/
-npm run dist                # Electron 便携版，产物在 release/
+npm run tauri:build         # Tauri 轻量版
+npm run dist                # Electron 便携版
 ```
 
-## 部署到 GitHub Pages
+## 部署
 
-仓库已带好 `.github/workflows/deploy.yml`，推送到 `main` 后自动构建并发布。
+推送到 `main` 后，`.github/workflows/deploy.yml` 会自动构建并发布到 GitHub Pages。新仓库需要在 **Settings → Pages** 里把 Source 设为 **GitHub Actions**。
 
-1. 在 GitHub 新建一个仓库（公开仓库才能免费用 Pages）。
-2. 在本地推送代码：
-
-   ```bash
-   git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-   git push -u origin main
-   ```
-
-3. 打开仓库 **Settings → Pages → Build and deployment**，把 **Source** 选成 **GitHub Actions**。
-4. 等 **Actions** 里的 `Deploy web to GitHub Pages` 跑完，访问 `https://<你的用户名>.github.io/<仓库名>/`。
-
-`vite.config.js` 里 `base: './'`，资源用相对路径，放在仓库子路径下也能正常加载。
-
-## 目录结构
+## 目录
 
 ```
-src/                    前端源码（React + Vite）
-  App.jsx               主界面与导入/复制/裁剪流程
-  lib/web-api.js        网页版 stickerAPI（文件选择、剪贴板、抓图）
-  lib/tauri-api.js      Tauri 桌面版接口
-  lib/webdrop.js        网页拖图来源解析
-  worker/processor.worker.js  图片解码、裁剪、PNG/GIF 编码（Web Worker）
-src-tauri/              Tauri 2 轻量版（Rust）
-electron/               Electron 便携版主进程与 preload
-test/                   Playwright 端到端测试与素材
-public/                 静态资源（favicon）
-.github/workflows/      GitHub Pages 自动部署
+src/          前端源码（React + Vite），worker/ 里做图片解码和编码
+electron/     Electron 便携版主进程与 preload
+src-tauri/    Tauri 轻量版（Rust）
+test/         Playwright 端到端测试与素材
+public/       favicon
 ```

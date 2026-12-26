@@ -5,16 +5,6 @@ const FETCH_TIMEOUT_MS = 15000;
 
 let capturedPaste = null;
 
-function bytesToBase64(bytes) {
-  const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-  let binary = '';
-  const chunk = 0x8000;
-  for (let i = 0; i < u8.length; i += chunk) {
-    binary += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
-  }
-  return btoa(binary);
-}
-
 function extFromMime(mime) {
   switch (String(mime || '').toLowerCase()) {
     case 'image/jpeg': return 'jpg';
@@ -217,22 +207,18 @@ async function copyStickers(files) {
   }
   const target = list[list.length - 1];
   const bytes = target.bytes instanceof Uint8Array ? target.bytes : new Uint8Array(target.bytes);
-  const gifB64 = bytesToBase64(bytes);
-  const html = `<img src="data:image/gif;base64,${gifB64}" alt="">`;
-  const data = { 'text/html': new Blob([html], { type: 'text/html' }) };
-  if (target.poster && target.poster.byteLength) {
-    data['image/png'] = new Blob([target.poster], { type: 'image/png' });
+  if (target.kind === 'animated') {
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/gif': new Blob([bytes], { type: 'image/gif' }) })]);
+      return { count: 1 };
+    } catch { /* Chrome 拒绝 image/gif，退回 PNG 位图 */ }
   }
+  const poster = target.poster && target.poster.byteLength ? target.poster : null;
+  if (!poster) return { error: { message: '这张图缺少位图数据，请重新导入后再复制' } };
   try {
-    await navigator.clipboard.write([new ClipboardItem(data)]);
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': new Blob([poster], { type: 'image/png' }) })]);
     return { count: 1 };
   } catch (err) {
-    if (data['image/png']) {
-      try {
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': data['image/png'] })]);
-        return { count: 1 };
-      } catch { /* fall through */ }
-    }
     const message = err?.name === 'NotAllowedError'
       ? '浏览器没允许写入剪贴板，请保持页面在前台后重试'
       : (err?.message || '写入剪贴板失败');
