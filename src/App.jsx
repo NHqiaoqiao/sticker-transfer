@@ -11,7 +11,7 @@ import {
   UploadCloud,
   X,
 } from 'lucide-react';
-import ProcessorWorker from './worker/processor.worker.js?worker';
+import ProcessorWorker from './worker/processor.worker.js?worker&inline';
 import { BrandMark } from './components/Brand.jsx';
 import EmptyState from './components/EmptyState.jsx';
 import StickerCard from './components/StickerCard.jsx';
@@ -658,7 +658,9 @@ export default function App() {
       const partial = !opts.auto && isWeb && res.count < files.length;
       pushToast(
         opts.auto
-          ? `已自动复制「${last.name}」，切到微信 Ctrl+V 就能发送并添加表情`
+          ? (isWeb
+            ? `已自动复制「${last.name}」，切到微信聊天框 Ctrl+V 发送`
+            : `已自动复制「${last.name}」，切到微信 Ctrl+V 就能发送并添加表情`)
           : partial
             ? `浏览器剪贴板一次只能放 1 张，已复制「${last.name}」，切到微信 Ctrl+V 发送`
             : `已复制 ${res.count} 张成品，切到微信聊天框按 Ctrl+V 就能发送`,

@@ -1,7 +1,7 @@
 {
   "name": "tietie-sticker-studio",
   "productName": "贴贴表情工坊",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "private": true,
   "description": "把静态图片和动图做成可直接添加为微信表情的桌面工具",
   "author": "TieTie Studio",
@@ -9,6 +9,7 @@
   "scripts": {
     "dev:renderer": "vite",
     "build:renderer": "vite build",
+    "build:offline": "vite build --config vite.config.offline.js && node scripts/copy-offline.mjs",
     "start": "npm run build:renderer && electron .",
     "test:e2e": "node test/e2e.mjs",
     "test:e2e:web": "node test/e2e-webdrop.mjs",
@@ -19,7 +20,8 @@
     "dist": "npm run build:renderer && electron-builder --win portable -c.electronDist=node_modules/electron/dist",
     "test:e2e:pin": "node test/e2e-pin-clip.mjs",
     "test:e2e:auto": "node test/e2e-auto.mjs",
-    "test:e2e:webpage": "node test/e2e-webpage.mjs"
+    "test:e2e:webpage": "node test/e2e-webpage.mjs",
+    "test:e2e:offline": "node test/e2e-offline.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.13.0",
@@ -34,7 +36,8 @@
     "electron": "45.8.2",
     "electron-builder": "26.18.0",
     "playwright-core": "1.66.1",
-    "vite": "8.4.4"
+    "vite": "8.4.4",
+    "vite-plugin-singlefile": "^2.3.4"
   },
   "build": {
     "appId": "cn.tietie.stickerstudio",

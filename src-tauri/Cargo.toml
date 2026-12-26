@@ -1,6 +1,6 @@
 [package]
 name = "tietie-sticker-studio"
-version = "1.0.4"
+version = "1.0.5"
 description = "贴贴表情工坊 - 微信表情包桌面工具"
 authors = ["TieTie Studio"]
 license = ""

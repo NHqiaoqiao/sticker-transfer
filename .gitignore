@@ -1,8 +1,10 @@
 node_modules/
 dist/
+dist-offline/
 release*/
 src-tauri/target/
 test/tmp-*
+test/shots-tauri/
 *.log
 .workbuddy/
 .DS_Store

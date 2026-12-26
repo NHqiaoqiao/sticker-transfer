@@ -4,6 +4,8 @@
 
 在线版：https://nhqiaoqiao.github.io/tietie-sticker-studio/ （请用 Chrome 或 Edge）
 
+离线网页版：`npm run build:offline` 生成 `release/贴贴表情工坊-离线网页版.html`，双击用 Chrome 或 Edge 打开。单个 HTML 文件，不需要服务器和网络。
+
 ## 处理规则
 
 - 静态图输出 PNG，动图输出 GIF：≤3 秒、≤24 帧、≤500 KB、无限循环。
@@ -11,19 +13,20 @@
 - 支持手动裁剪、单张/批量命名、多选删除和筛选。桌面版还能窗口置顶、一次复制多张。
 - 图片在本地处理，不上传服务器。
 
-## 两个版本
+## 三个版本
 
-| | 网页版 | 桌面版 |
+| | 网页版 / 离线网页版 | 桌面轻量版 |
 |---|---|---|
-| 剪贴板 | 一张 PNG 位图 | 位图 + GIF 文件列表 |
+| 打开方式 | 浏览器打开在线地址，或双击离线 HTML | 双击 exe |
+| 剪贴板 | 一张 PNG 位图 | 首帧位图 + GIF 文件列表 |
 | 多选复制 | 只复制最后一张 | 全部复制 |
 | 从网页拖图 | 直连失败时走公共 CORS 代理 | 本机直接抓取 |
 | 窗口置顶 | 无 | 有 |
-| 一次性写入多张 | 不支持 | 支持 |
+| 发到微信后「添加到表情」 | 不支持 | 支持 |
 
-网页版剪贴板只写 PNG 位图，是为了让微信把它当原生图片消息接收；Chrome 不支持网页往系统剪贴板写 GIF，所以动图粘到微信后只有第一帧，要发会动的表情请用桌面版，或者直接拖 GIF 文件到微信。
+网页受浏览器限制：Chrome 只允许网页往系统剪贴板写 PNG 位图，不允许写 GIF 或文件列表。所以网页版、离线网页版粘贴到微信的只是普通 PNG 图片；需要「添加到表情」就用桌面轻量版（`release/贴贴表情工坊-轻量版.exe`，约 12 MB，双击即用、离线）。
 
-桌面版有 Electron 便携版和 Tauri 轻量版两个 exe，源码分别在 `electron/` 和 `src-tauri/`。
+桌面版有 Tauri 轻量版和 Electron 便携版，源码分别在 `src-tauri/` 和 `electron/`；Electron 版主要是留作备用。
 
 ## 本地运行
 
@@ -31,7 +34,9 @@
 npm install
 npm run dev:renderer        # 开发模式，http://localhost:5173
 npm run build:renderer      # 构建静态网页到 dist/
+npm run build:offline       # 构建单文件离线版到 release/贴贴表情工坊-离线网页版.html
 npm run test:e2e:webpage    # 用本机 Chrome/Edge 跑网页版端到端测试
+npm run test:e2e:offline    # 双击离线版流程测试（有头浏览器 + 读取 Windows 剪贴板）
 ```
 
 构建桌面版（Windows）：
@@ -51,6 +56,7 @@ npm run dist                # Electron 便携版
 src/          前端源码（React + Vite），worker/ 里做图片解码和编码
 electron/     Electron 便携版主进程与 preload
 src-tauri/    Tauri 轻量版（Rust）
+scripts/      离线单文件复制、轻量版构建脚本
 test/         Playwright 端到端测试与素材
 public/       favicon
 ```
